@@ -53,7 +53,12 @@ function calculate() {
     // 승자 결정
     const winnerText = document.getElementById('winner-text');
     if (reverberioFinal < blacklotusFinal) {
-        winnerText.innerHTML = '<strong>리버렐리오</strong>가 먹음';
+        //  필요 옵작 수치 계산
+        const fixedBonus = reverberioSkillBonus + ritaBonus; // 160 + 리타보너스
+        const needOverload = ((blacklotusFinal / reverberioBase) - 1) * 100 - fixedBonus;
+
+        winnerText.innerHTML = `<strong>리버렐리오</strong>가 먹음<br><br>` +
+            `리버렐리오 필요 옵작 : <strong>${needOverload.toFixed(2)}%</strong> <br>참고로 옵작 공증 최대치가 58.52%임. 각 안나오면 돈쓰래`;
     } else if (reverberioFinal > blacklotusFinal) {
         winnerText.innerHTML = '<strong>흑련</strong>이 먹음';
     } else {
@@ -69,4 +74,5 @@ document.addEventListener('keypress', function(e) {
     if (e.key === 'Enter') {
         calculate();
     }
+
 });
